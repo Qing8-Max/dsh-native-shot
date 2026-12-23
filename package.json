@@ -1,9 +1,9 @@
 {
   "name": "dsh-native-shot",
-  "version": "1.1.5",
+  "version": "1.4.1",
   "private": false,
   "type": "module",
-  "description": "WeChat-style screenshot button for the DSH composer (Windows): region capture with window-edge snapping plus a brush/crop editor. No files left on disk.",
+  "description": "DSH composer utility bundle for Windows: WeChat-style screenshot button (region capture with window-edge snapping plus a brush/crop editor, no files left on disk), per-session quiet-run switch, desktop notifications for main-session completion, questions, approvals and errors, a read-only subagent token usage rollup (composer-dock summary + Token rollup tab), per-session MCP tool switches (Godot/Blender/Unreal) and engine plugin enable/disable controls.",
   "keywords": [
     "dsh",
     "dsh-plugin",
@@ -12,7 +12,18 @@
     "screen-capture",
     "annotation",
     "windows",
-    "composer"
+    "composer",
+    "notification",
+    "quiet-run",
+    "silent-run",
+    "desktop-notification",
+    "token-usage",
+    "subagent",
+    "mcp",
+    "godot",
+    "blender",
+    "unreal",
+    "unity"
   ],
   "license": "MIT",
   "author": "qingfengshangnanzhi",
@@ -25,11 +36,22 @@
   "main": "index.js",
   "exports": {
     ".": "./index.js",
-    "./client": "./client.js"
+    "./client": "./client.js",
+    "./notify": "./notify/index.js",
+    "./quiet-run": "./quiet-run/index.js",
+    "./rollup": "./rollup/index.js",
+    "./mcp-gate": "./mcp-gate/index.js",
+    "./engines": "./engines/index.js"
   },
   "files": [
     "index.js",
     "client.js",
+    "notify",
+    "quiet-run",
+    "rollup",
+    "mcp-gate",
+    "engines",
+    "helpers",
     "cordis.patch.yml",
     "README.md",
     "LICENSE"

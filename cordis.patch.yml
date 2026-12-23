@@ -1,3 +1,31 @@
 - insert:
     - id: dsh-native-shot
       name: 'dsh-native-shot'
+    - id: dsh-native-shot-quiet-run
+      name: 'dsh-native-shot/quiet-run'
+    - id: dsh-native-shot-notify
+      name: 'dsh-native-shot/notify'
+    - id: dsh-native-shot-rollup
+      name: 'dsh-native-shot/rollup'
+    - id: dsh-native-shot-mcp-gate
+      name: 'dsh-native-shot/mcp-gate'
+    - id: dsh-native-shot-engines
+      name: 'dsh-native-shot/engines'
+    # Epic native Unreal MCP (streamable-http on loopback, only when the
+    # Unreal Editor has the MCP server enabled). Default off; the engine panel
+    # can enable/disable this row without restarting DSH.
+    - id: dsh-native-shot-unreal-mcp
+      name: '@deepseek-ai/dsh-mcp-client'
+      disabled: true
+      config:
+        serverName: unreal
+        transport: streamable-http
+        url: http://127.0.0.1:8000/mcp
+        startupTimeoutMs: 5000
+        toolCallTimeoutMs: 60000
+        failOnStartupError: false
+        reconnect:
+          enabled: true
+          initialDelayMs: 1000
+          maxDelayMs: 15000
+          maxAttempts: 8
