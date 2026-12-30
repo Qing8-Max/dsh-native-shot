@@ -3,6 +3,8 @@ import { readFile, unlink } from 'node:fs/promises';
 import { randomUUID } from 'node:crypto';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
+import { applyBuiltinCompaction } from './compaction/index.js';
+import { applyHostRefresh } from './refresh/index.js';
 
 /**
  * Screenshot plugin, host half.
@@ -13,6 +15,7 @@ import { tmpdir } from 'node:os';
  *
  *   GET /dsh-native-shot/capture  -> hide our window, grab the screen, restore, return PNG
  *   GET /dsh-native-shot/windows  -> visible app window rectangles, for edge snapping
+ *   POST /dsh-native-shot/refresh -> recompose the profile through DSH HMR without restarting
  */
 
 const CAPTURE_SCRIPT = (pid, outPath, diagPath) => {
@@ -93,6 +96,8 @@ async function listWindows() {
 }
 
 export function apply(ctx) {
+  applyBuiltinCompaction(ctx);
+  applyHostRefresh(ctx);
   ctx.inject(['webServer'], (c) => {
     c.effect(() => {
       /**
